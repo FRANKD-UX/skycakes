@@ -35,3 +35,10 @@ Runtime artwork is cropped to the alpha bounds and encoded as WebP with transpar
 `public/favicon.svg` uses a 64 × 64 vector viewBox and was created for the project. Playfair Display and Montserrat are served locally by the Fontsource packages.
 
 The WhatsApp number appears in the supplied homepage mockup and the local Skycakes TikTok profile screenshot from 14 December 2026. The screenshot also shows the TikTok handle `@skycakes0`.
+
+## Social marks
+
+The SVG paths are served locally as 16 px masks that inherit each link’s text colour.
+
+- `src/icons/whatsapp.svg` uses the 720 × 720 digital glyph from Meta’s WhatsApp logo pack. [Meta Brand Resource Centre](https://www.meta.com/en-gb/brand/resources/whatsapp/whatsapp-brand/)
+- `src/icons/tiktok.svg` isolates the monochrome note path from `Button_Black.svg` in TikTok’s developer logo pack, in a square viewBox. [TikTok developer asset pack](https://developers.tiktok.com/docs/en/getting-started-design-guidelines#download-brand-assets)

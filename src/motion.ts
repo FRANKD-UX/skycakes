@@ -11,7 +11,7 @@ export function usePageMotion(page: RefObject<HTMLDivElement | null>) {
     const hero = root.querySelector<HTMLElement>('[data-hero]')
     const media = gsap.matchMedia()
 
-    media.add('(prefers-reduced-motion: no-preference)', () => {
+    media.add('(prefers-reduced-motion: no-preference)', (context) => {
       for (const section of root.querySelectorAll('main section')) {
         const reveals = section.querySelectorAll('[data-reveal]')
         const nearViewport = section.getBoundingClientRect().top < window.innerHeight
@@ -39,6 +39,30 @@ export function usePageMotion(page: RefObject<HTMLDivElement | null>) {
           .from(stage.querySelector('.ribbon-back'), { x: -5, y: 5, opacity: 0.50, duration: 0.46 }, 0.08)
           .from(stage.querySelector('.ribbon-front'), { x: 5, y: 5, opacity: 0.55, duration: 0.46 }, 0.15)
           .from(assortment.querySelectorAll('.flavour-art'), { y: 9, opacity: 0.74, duration: 0.34, stagger: 0.045 }, 0.58)
+      }
+
+      const gallery = root.querySelector('#celebration')
+      if (gallery) {
+        gsap.from(gallery.querySelector('.section-heading'), {
+          y: 10, opacity: 0.78, duration: 0.55, ease: 'power2.out',
+          scrollTrigger: { trigger: gallery, start: 'top 90%', once: true },
+          clearProps: 'opacity,transform',
+        })
+
+        const tiles = gallery.querySelectorAll('.occasion-list li')
+        gsap.set(tiles, { y: 12, opacity: 0.8 })
+        ScrollTrigger.batch(tiles, {
+          start: 'top 93%',
+          once: true,
+          onEnter: (visibleTiles) => {
+            context.add(() => {
+              gsap.to(visibleTiles, {
+                y: 0, opacity: 1, duration: 0.55, stagger: 0.055, ease: 'power2.out',
+                clearProps: 'opacity,transform',
+              })
+            })
+          },
+        })
       }
 
       if (!hero) return

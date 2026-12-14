@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, MapPin, Menu, MessageCircle, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, MapPin, Menu, X } from 'lucide-react'
 import { art, boxPrice, business, flavours, navigation, occasions, sweetDrop, whatsappUrl } from './content'
 import { usePageMotion } from './motion'
 
@@ -33,7 +33,7 @@ export function App() {
         <div className="utility">
           <div className="shell utility-inner">
             <span><MapPin size={14} aria-hidden="true" /> Handcrafted in Cosmo City, Johannesburg</span>
-            <a href={whatsappUrl('Hi Skycakes! I’d like to make an enquiry.')}><MessageCircle size={14} aria-hidden="true" /> {business.phone}</a>
+            <a className="brand-link" data-brand="whatsapp" href={whatsappUrl('Hi Skycakes! I’d like to make an enquiry.')}>{business.phone}</a>
           </div>
         </div>
         <div className="site-nav">
@@ -47,7 +47,7 @@ export function App() {
               }
             }}>
               {navigation.map(({ title, href }) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{title}</a>)}
-              <a className="button nav-cta" href="#design" onClick={() => setMenuOpen(false)}>Design your cake <ArrowUpRight size={15} aria-hidden="true" /></a>
+              <a className="button" href="#design" onClick={() => setMenuOpen(false)}>Design your cake</a>
             </nav>
           </div>
         </div>
@@ -78,7 +78,7 @@ export function App() {
             <span className="hero-rule" aria-hidden="true" />
             <p className="hero-intro">Rich chocolate. Generous layers.<br />Pure indulgence.</p>
             <div className="hero-actions">
-              <a className="button button-peach" href={whatsappUrl('Hi Skycakes! I’d like to enquire about a Matilda chocolate slice.')}>Enquire about a slice <ArrowRight size={17} aria-hidden="true" /></a>
+              <a className="button button-peach brand-link" data-brand="whatsapp" href={whatsappUrl('Hi Skycakes! I’d like to enquire about a Matilda chocolate slice.')}>Enquire about a slice <ArrowRight size={17} aria-hidden="true" /></a>
               <a className="hero-next" href="#variety">Explore the variety box <ArrowDown size={15} aria-hidden="true" /></a>
             </div>
           </div>
@@ -92,7 +92,7 @@ export function App() {
               <h2 id="variety-title">Six slices of <em>happiness.</em></h2>
               <p>Six generous slices, each with a flavour of its own. Bring a box to the table and let everyone pick a favourite.</p>
               <p className="price"><strong>{boxPrice}</strong> <span>for six slices · subject to confirmation</span></p>
-              <a className="button" href={whatsappUrl('Hi Skycakes! I’d like to enquire about the six-slice variety box. Could you confirm pricing and flavours?')}>Enquire about a box <ArrowRight size={17} aria-hidden="true" /></a>
+              <a className="button brand-link" data-brand="whatsapp" href={whatsappUrl('Hi Skycakes! I’d like to enquire about the six-slice variety box. Could you confirm pricing and flavours?')}>Enquire about a box <ArrowRight size={17} aria-hidden="true" /></a>
             </div>
             <figure className="box-figure">
               <div className="box-stage">
@@ -115,16 +115,16 @@ export function App() {
 
         <section className="celebration" id="celebration" aria-labelledby="celebration-title">
           <div className="shell">
-            <div className="section-heading" data-reveal>
+            <div className="section-heading">
               <div><p className="eyebrow">Custom cakes</p><h2 id="celebration-title">The art of <em>celebration.</em></h2></div>
               <p>From the first birthday to the big milestone, dream up a cake made for the occasion.</p>
             </div>
             <ul className="occasion-list">
               {occasions.map(({ title, image }) => (
-                <li key={image} data-reveal>
+                <li key={image}>
                   <a href="#design" onClick={() => { setOccasion(title); setEnquiryLink('') }}>
                     <div className="occasion-image"><img src={art(image)} alt="" loading="lazy" /></div>
-                    <span>{title} <ArrowDownRight size={18} aria-hidden="true" /></span>
+                    <span>{title}</span>
                   </a>
                 </li>
               ))}
@@ -144,7 +144,7 @@ export function App() {
                 <li key={title} data-reveal>
                   {image && <img src={art(image)} alt="" loading="lazy" />}
                   <div className="drop-description"><h3>{title}</h3><p>{description}</p></div>
-                  <a className="text-link" href={whatsappUrl(`Hi Skycakes! I’d like to enquire about ${title.toLowerCase()}. What’s available?`)} aria-label={`Enquire about ${title.toLowerCase()}`}>Enquire <ArrowUpRight size={16} aria-hidden="true" /></a>
+                  <a className="text-link brand-link" data-brand="whatsapp" href={whatsappUrl(`Hi Skycakes! I’d like to enquire about ${title.toLowerCase()}. What’s available?`)} aria-label={`Enquire about ${title.toLowerCase()}`}>Enquire</a>
                 </li>
               ))}
             </ul>
@@ -172,7 +172,7 @@ export function App() {
               <label className="wide">Tell us about your cake<textarea name="details" rows={3} maxLength={750} placeholder="Flavours, colours, theme or finishing touches" required /></label>
               <button className="button wide" type="submit">Prepare your enquiry <ArrowRight size={17} aria-hidden="true" /></button>
               <div className="form-result wide" aria-live="polite">
-                {enquiryLink && <a className="text-link" href={enquiryLink}>Open your enquiry in WhatsApp <ArrowUpRight size={17} aria-hidden="true" /></a>}
+                {enquiryLink && <a className="text-link brand-link" data-brand="whatsapp" href={enquiryLink}>Open your enquiry in WhatsApp</a>}
               </div>
             </form>
           </div>
@@ -186,8 +186,10 @@ export function App() {
             <a href="#variety">Variety box</a><a href="#celebration">Celebration cakes</a><a href="#sweet-drop">Sweet Drop</a><a href="#design">Design your cake</a>
           </nav>
           <div className="footer-contact">
-            <a href={whatsappUrl('Hi Skycakes! I’d like to make an enquiry.')}>WhatsApp {business.phone} <ArrowUpRight size={15} aria-hidden="true" /></a>
-            <a href={business.tiktok}>TikTok <ArrowUpRight size={15} aria-hidden="true" /></a>
+            <a className="brand-link" data-brand="whatsapp" href={whatsappUrl('Hi Skycakes! I’d like to make an enquiry.')}>
+              <span>WhatsApp <span className="contact-number">{business.phone}</span></span>
+            </a>
+            <a className="brand-link" data-brand="tiktok" href={business.tiktok}>TikTok</a>
           </div>
         </div>
       </footer>
