@@ -58,12 +58,14 @@ export function App() {
           <div className="hero-floor" aria-hidden="true" />
           <div className="hero-art" aria-hidden="true">
             <div className="exploded" data-drift="10">
-              <img className="stack-pour" src={art('chocolate-pour')} alt="" data-float />
-              <img className="stack-sponge stack-top" src={art('chocolate-sponge')} alt="" data-float />
-              <img className="stack-ganache ganache-top" src={art('ganache-layer-preview')} alt="" data-float />
-              <img className="stack-sponge stack-middle" src={art('chocolate-sponge')} alt="" data-float />
-              <img className="stack-ganache ganache-bottom" src={art('ganache-layer-preview')} alt="" data-float />
-              <img className="stack-sponge stack-bottom" src={art('chocolate-sponge')} alt="" data-float />
+              <div className="stack-layers" data-float>
+                <img className="stack-pour" src={art('chocolate-pour')} width={277} height={280} alt="" />
+                <img className="stack-sponge" src={art('chocolate-sponge')} width={1250} height={626} alt="" />
+                <img className="stack-ganache" src={art('ganache-layer-preview')} width={259} height={64} alt="" />
+                <img className="stack-sponge" src={art('chocolate-sponge')} width={1250} height={626} alt="" />
+                <img className="stack-ganache" src={art('ganache-layer-preview')} width={259} height={64} alt="" />
+                <img className="stack-sponge" src={art('chocolate-sponge')} width={1250} height={626} alt="" />
+              </div>
             </div>
             <div className="hero-slice" data-drift="-8"><img src={art('matilda-hero')} alt="" fetchPriority="high" /></div>
             <img className="hero-ribbon" src={art('chocolate-ribbon')} alt="" data-chocolate-flow />

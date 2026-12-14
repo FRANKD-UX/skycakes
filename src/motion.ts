@@ -40,9 +40,8 @@ export function usePageMotion(page: RefObject<HTMLDivElement | null>) {
         x: 38, y: -24, ease: 'none',
         scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.8 },
       })
-      const floating = gsap.to(hero.querySelectorAll('[data-float]'), {
-        y: (index: number) => index % 2 ? 5 : -5,
-        duration: 3.2, stagger: 0.16, yoyo: true, repeat: -1, ease: 'sine.inOut',
+      const floating = gsap.to(hero.querySelector('[data-float]'), {
+        y: -8, duration: 3.2, yoyo: true, repeat: -1, ease: 'sine.inOut',
       })
       ScrollTrigger.create({
         trigger: hero, start: 'top bottom', end: 'bottom top',

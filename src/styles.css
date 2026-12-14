@@ -110,21 +110,39 @@ ul { margin: 0; padding: 0; list-style: none; }
   width: 100%;
   filter: saturate(.95) drop-shadow(-8px 12px 8px #1908038c) drop-shadow(-16px 22px 20px #200a0570);
 }
-.exploded { position: absolute; left: clamp(18px, 5vw, 92px); bottom: 14%; width: clamp(175px, 21vw, 324px); height: 71%; }
+.exploded {
+  position: absolute;
+  z-index: 1;
+  left: clamp(25px, 6.8vw, 112px);
+  bottom: 10.5%;
+  width: clamp(175px, 18vw, 249px);
+}
 .exploded::before {
   inset: auto -8% -4% -13%;
   height: 12%;
   background: radial-gradient(ellipse, #170704c9, transparent 72%);
   filter: blur(7px);
 }
-.stack-pour { width: min(51%, 165px); left: 31%; bottom: 79%; filter: brightness(.9); mask-image: linear-gradient(transparent, #000 21%); }
-.stack-sponge { width: 94%; left: 3%; filter: drop-shadow(-4px 12px 8px #16070399); }
-.stack-top { bottom: 54%; }
-.stack-middle { bottom: 29%; }
-.stack-bottom { bottom: 5%; }
-.stack-ganache { left: 50%; translate: -50% 0; width: min(86%, 245px); filter: drop-shadow(0 8px 8px #170703a6); }
-.ganache-top { bottom: 50%; }
-.ganache-bottom { bottom: 26%; }
+.stack-layers {
+  display: grid;
+  justify-items: center;
+  gap: clamp(3px, .45vw, 7px);
+}
+.stack-layers > img { position: static; }
+.stack-pour {
+  width: 44%;
+  /* The stream lands at 40% of the frame. The splash is wider to its right. */
+  translate: 10% 0;
+  filter: brightness(.9);
+  mask-image: linear-gradient(transparent, #000 21%);
+}
+.stack-sponge { width: 100%; filter: drop-shadow(-4px 12px 8px #16070399); }
+.stack-ganache {
+  /* Match the visible diameters: 1067/1250 of the sponge and 243/259 of the ganache. */
+  width: 91%;
+  translate: 1.2% 0;
+  filter: drop-shadow(0 8px 8px #170703a6);
+}
 .hero-ribbon { width: min(29vw, 364px); left: -4%; bottom: 5%; rotate: -11deg; opacity: .78; filter: drop-shadow(1px 14px 13px #1a0905); }
 .hero-curls { width: min(13vw, 163px); right: -1%; bottom: 5%; rotate: -7deg; filter: drop-shadow(0 10px 8px #230f07); }
 .hero-pieces { width: min(9vw, 115px); left: 24%; bottom: 3%; filter: brightness(.78) drop-shadow(1px 9px 7px #150603); }
@@ -270,7 +288,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .site-nav nav { gap: 19px; }
   .hero { min-height: 590px; }
   .hero-slice { width: clamp(248px, 36vw, 340px); right: 1%; bottom: 10%; }
-  .exploded { left: 3%; bottom: 12%; width: clamp(150px, 23vw, 230px); height: 60%; }
+  .exploded { left: 4%; bottom: 12%; width: clamp(145px, 22vw, 192px); }
   .hero-copy { align-self: start; margin: 70px 18px 0 0; }
   .hero-curls { bottom: 6%; }
   .variety-inner { gap: 3%; }
@@ -299,12 +317,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero-intro { font-size: 17px; }
   .hero-actions { margin-top: 19px; gap: 12px; }
   .hero-slice { width: 62%; right: -1%; bottom: 8%; }
-  .exploded { width: 34%; left: 4%; bottom: 9%; height: 43%; }
-  .stack-top { bottom: 46%; }
-  .stack-middle { bottom: 26%; }
-  .stack-pour { bottom: 65%; width: 49%; }
-  .ganache-top { bottom: 44%; }
-  .ganache-bottom { bottom: 24%; }
+  .exploded { width: min(29%, 160px); left: 5%; bottom: 6%; }
   .hero-ribbon { width: 37%; left: -6%; bottom: 6%; }
   .hero-curls { width: 19%; right: -2%; bottom: 4.7%; }
   .hero-pieces { width: 14%; left: 30%; bottom: 5%; }
