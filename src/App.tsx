@@ -90,7 +90,7 @@ export function App() {
               <h2 id="variety-title">Six slices of <em>happiness.</em></h2>
               <p>Six generous slices, each with a flavour of its own. Bring a box to the table and let everyone pick a favourite.</p>
               <p className="price"><strong>{boxPrice}</strong> <span>for six slices · subject to confirmation</span></p>
-              <a className="button button-outline" href={whatsappUrl('Hi Skycakes! I’d like to enquire about the six-slice variety box. Could you confirm pricing and flavours?')}>Enquire about a box <ArrowRight size={17} aria-hidden="true" /></a>
+              <a className="button" href={whatsappUrl('Hi Skycakes! I’d like to enquire about the six-slice variety box. Could you confirm pricing and flavours?')}>Enquire about a box <ArrowRight size={17} aria-hidden="true" /></a>
             </div>
             <figure className="box-figure">
               <div className="box-stage">
@@ -147,6 +147,7 @@ export function App() {
         </section>
 
         <section className="design" id="design" aria-labelledby="design-title">
+          <img className="design-ribbon" src={art('pink-ribbon')} alt="" loading="lazy" />
           <div className="shell design-inner">
             <div className="section-copy" data-reveal>
               <p className="eyebrow">Made for your occasion</p>

@@ -10,10 +10,10 @@ Runtime artwork is cropped to the alpha bounds and encoded as WebP with transpar
 | `chocolate-sponge.png` | 1774 × 887 | 0–255 | `chocolate-sponge.webp` · 1250 × 626 | Repeated hero sponge layers | Standalone high-resolution concept |
 | `chocolate-pour.png` | 285 × 285 | 0–255 | `chocolate-pour.webp` · 277 × 280 | Hero pour above the stack | Small cutout with an open crop at its top |
 | `ganache-layer-preview.png` | 265 × 64 | 0–255 | `ganache-layer-preview.webp` · 259 × 64 | Two hero filling layers | Low-resolution preview, capped at 245 CSS px |
-| `chocolate-ribbon.png` | 376 × 110 | 0–255 | `chocolate-ribbon.webp` · 364 × 98 | Hero foreground flow | Small cutout, capped at 365 CSS px |
+| `chocolate-ribbon.png` | 376 × 110 | 0–255 | `chocolate-ribbon.webp` · 364 × 98 | Hero foreground flow | Small cutout, capped at 364 CSS px |
 | `chocolate-curls.png` | 182 × 121 | 0–255 | `chocolate-curls.webp` · 170 × 109 | Hero foreground | Small cutout |
 | `chocolate-pieces.png` | 181 × 130 | 0–255 | `chocolate-pieces.webp` · 169 × 118 | Hero foreground | Small cutout |
-| `pink-ribbon.png` | 296 × 98 | 0–255 | `pink-ribbon.webp` · 284 × 86 | Variety box foreground and background | Small cutout, capped at 270 CSS px |
+| `pink-ribbon.png` | 296 × 98 | 0–255 | `pink-ribbon.webp` · 284 × 86 | Variety box foreground and background, and decorative ribbon in the enquiry section | Small cutout, capped at 270 CSS px |
 | `variety-box.png` | 335 × 340 | 0–255 | `variety-box.webp` · 325 × 330 | Variety feature and Sweet Drop | Small box cutout with slices, capped at 325 CSS px |
 | `chocolate-slice.png` | 173 × 221 | 0–255 | `chocolate-slice.webp` · 161 × 209 | Illustrative assortment and Sweet Drop | Small cutout |
 | `red-velvet-slice.png` | 170 × 219 | 0–255 | `red-velvet-slice.webp` · 158 × 207 | Illustrative assortment | Flavour and availability unconfirmed |

@@ -23,3 +23,11 @@ The menu, enquiry destination, product data and illustrative assortment are in `
 ## GitHub Pages
 
 Pushing to `main` builds the site and publishes `dist/` through the GitHub Pages workflow. Vite emits relative asset URLs so the site works under the repository path.
+
+## V1 visual comparison
+
+| Viewport | Before | After |
+| --- | --- | --- |
+| Desktop (1440 × 1000) | [Before](screenshots/v1-polish/before/desktop.jpg) | [After](screenshots/v1-polish/after/desktop.jpg) |
+| Tablet (768 × 1024) | [Before](screenshots/v1-polish/before/tablet.jpg) | [After](screenshots/v1-polish/after/tablet.jpg) |
+| Mobile (390 × 844) | [Before](screenshots/v1-polish/before/mobile.jpg) | [After](screenshots/v1-polish/after/mobile.jpg) |
