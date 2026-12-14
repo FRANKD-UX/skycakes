@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { ArrowDown, ArrowRight, MapPin, Menu, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, Menu, X } from 'lucide-react'
 import { art, boxPrice, business, flavours, navigation, occasions, sweetDrop, whatsappUrl } from './content'
 import { usePageMotion } from './motion'
 
@@ -32,12 +32,6 @@ export function App() {
     <div ref={page}>
       <a href="#main" className="skip-link">Skip to content</a>
       <header id="home">
-        <div className="utility">
-          <div className="shell utility-inner">
-            <span><MapPin size={14} aria-hidden="true" /> Handcrafted in Cosmo City, Johannesburg</span>
-            <a className="brand-link" data-brand="whatsapp" href={whatsappUrl('Hi Skycakes! I’d like to make an enquiry.')}>{business.phone}</a>
-          </div>
-        </div>
         <div className="site-nav">
           <div className="shell nav-inner">
             <a href="#home" className="wordmark" aria-label="Skycakes home">Skycakes.</a>
@@ -55,7 +49,7 @@ export function App() {
         </div>
       </header>
 
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <section className="hero" aria-labelledby="hero-title" data-hero>
           <div className="hero-floor" aria-hidden="true" />
           <div className="hero-art" aria-hidden="true">
@@ -202,7 +196,10 @@ export function App() {
 
       <footer id="contact">
         <div className="shell footer-inner">
-          <div><a href="#home" className="wordmark">Skycakes.</a><p>Custom cakes and desserts<br />{business.location}, South Africa</p></div>
+          <div>
+            <a href="#home" className="wordmark">Skycakes.</a>
+            <p>Custom cakes and desserts<br />Handcrafted in {business.location}</p>
+          </div>
           <nav aria-label="Footer">
             <a href="#variety">Variety box</a><a href="#celebration">Celebration cakes</a><a href="#sweet-drop">Sweet Drop</a><a href="#design">Design your cake</a>
           </nav>

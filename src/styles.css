@@ -32,19 +32,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 .skip-link { position: absolute; z-index: 20; top: 10px; left: 10px; background: var(--vanilla); color: var(--cocoa); padding: 12px 16px; transform: translateY(-150%); }
 .skip-link:focus { transform: none; }
 
-.utility { background: #3d2015; color: #ffeada; }
-.utility-inner, .utility-inner > span { display: flex; align-items: center; }
-.utility-inner { justify-content: space-between; min-height: 32px; gap: 12px; }
-.utility-inner > span, .utility a { font-size: 10px; font-weight: 600; letter-spacing: .105em; text-transform: uppercase; }
-.utility-inner > span { gap: 7px; }
-.utility svg { flex-shrink: 0; color: var(--peach); }
-.utility a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .site-nav {
+  --nav-divider-width: 1px;
   position: relative;
   z-index: 5;
   color: var(--cocoa);
   background: linear-gradient(180deg, #fff6e9, var(--cream));
-  border-bottom: 1px solid #d7b19c;
+  border-bottom: var(--nav-divider-width) solid #d7b19c;
   box-shadow: 0 4px 16px #17090426;
 }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 74px; gap: 36px; }
@@ -514,12 +508,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 @media (max-width: 660px) {
-  .utility-inner { min-height: 29px; justify-content: center; }
-  .utility span { font-size: 8px; letter-spacing: .09em; }
-  .utility a { display: none; }
   .menu-toggle { display: grid; place-items: center; background: transparent; border: 0; padding: 10px; margin-right: -10px; }
   .site-nav nav { display: none; }
-  .site-nav nav.is-open { display: grid; gap: 0; position: absolute; left: 0; right: 0; top: 100%; background: var(--cream); padding: 0 var(--edge) 20px; box-shadow: 0 9px 24px #24100840; }
+  .site-nav nav.is-open { display: grid; gap: 0; position: absolute; left: 0; right: 0; top: calc(100% + var(--nav-divider-width)); background: var(--cream); padding: 0 var(--edge) 20px; box-shadow: 0 9px 24px #24100840; }
   .site-nav nav > a:not(.button) { border-top: 1px solid #d5af9e80; padding: 13px 0; }
   .site-nav nav .button { margin-top: 5px; }
   .hero {
