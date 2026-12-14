@@ -23,17 +23,23 @@ export function usePageMotion(page: RefObject<HTMLDivElement | null>) {
         })
       }
 
-      const box = root.querySelector('[data-box]')
-      if (box) gsap.from(box, {
-        y: 24, duration: 0.85, ease: 'power2.out',
-        scrollTrigger: { trigger: box, start: 'top 90%', once: true },
-      })
-
-      const assortment = root.querySelector('.flavour-list')
-      if (assortment) gsap.from(assortment.querySelectorAll('[data-assemble] img'), {
-        y: 21, opacity: 0.55, stagger: 0.07, duration: 0.6, ease: 'power2.out',
-        scrollTrigger: { trigger: assortment, start: 'top 91%', once: true },
-      })
+      const variety = root.querySelector('#variety')
+      const stage = variety?.querySelector('.box-stage')
+      const assortment = variety?.querySelector('.flavour-list')
+      if (stage && assortment) {
+        gsap.timeline({
+          defaults: { ease: 'power1.out' },
+          scrollTrigger: {
+            trigger: stage, start: 'top 90%',
+            endTrigger: assortment, end: 'top 71%',
+            scrub: 0.35,
+          },
+        })
+          .from(stage.querySelector('.box-image'), { y: 12, opacity: 0.78, duration: 0.50 }, 0)
+          .from(stage.querySelector('.ribbon-back'), { x: -5, y: 5, opacity: 0.50, duration: 0.46 }, 0.08)
+          .from(stage.querySelector('.ribbon-front'), { x: 5, y: 5, opacity: 0.55, duration: 0.46 }, 0.15)
+          .from(assortment.querySelectorAll('.flavour-art'), { y: 9, opacity: 0.74, duration: 0.34, stagger: 0.045 }, 0.58)
+      }
 
       if (!hero) return
       gsap.to(hero.querySelector('[data-chocolate-flow]'), {

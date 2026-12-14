@@ -96,16 +96,19 @@ export function App() {
             </div>
             <figure className="box-figure">
               <div className="box-stage">
-                <img className="box-ribbon ribbon-back" src={art('pink-ribbon')} alt="" loading="lazy" />
-                <img className="box-image" src={art('variety-box')} alt="Concept illustration of an open box of six cake slices" loading="lazy" data-box />
-                <img className="box-ribbon ribbon-front" src={art('pink-ribbon')} alt="" loading="lazy" />
+                <img className="box-ribbon ribbon-back" src={art('pink-ribbon')} width={284} height={86} alt="" loading="lazy" />
+                <img className="box-image" src={art('variety-box')} width={325} height={330} alt="Concept illustration of an open box of six cake slices" loading="lazy" />
+                <img className="box-ribbon ribbon-front" src={art('pink-ribbon')} width={284} height={86} alt="" loading="lazy" />
               </div>
               <figcaption>Concept imagery · flavours are illustrative</figcaption>
             </figure>
           </div>
           <ul className="shell flavour-list" aria-label="Illustrative flavours">
             {flavours.map(({ title, image }) => (
-              <li key={image} data-assemble><img src={art(image)} alt="" loading="lazy" /><span>{title}</span></li>
+              <li key={image}>
+                <div className="flavour-art"><img src={art(image)} alt="" loading="lazy" /></div>
+                <span>{title}</span>
+              </li>
             ))}
           </ul>
         </section>
