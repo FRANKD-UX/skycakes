@@ -142,7 +142,9 @@ export function App() {
             <ul className="drop-list">
               {sweetDrop.map(({ title, description, image }) => (
                 <li key={title} data-reveal>
-                  {image && <img src={art(image)} alt="" loading="lazy" />}
+                  <div className="drop-thumbnail">
+                    <img src={art(image)} alt="" loading="lazy" />
+                  </div>
                   <div className="drop-description"><h3>{title}</h3><p>{description}</p></div>
                   <a className="text-link brand-link" data-brand="whatsapp" href={whatsappUrl(`Hi Skycakes! I’d like to enquire about ${title.toLowerCase()}. What’s available?`)} aria-label={`Enquire about ${title.toLowerCase()}`}>Enquire</a>
                 </li>

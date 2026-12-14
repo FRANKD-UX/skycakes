@@ -35,7 +35,7 @@ export const occasions = [
 export const sweetDrop = [
   { title: 'Matilda chocolate slices', description: 'Layers of chocolate sponge and glossy ganache.', image: 'chocolate-slice' },
   { title: 'Variety boxes', description: 'Six assorted slices to share.', image: 'variety-box' },
-  { title: 'Dessert trays', description: 'Ask about flavours and serving options for your gathering.' },
+  { title: 'Dessert trays', description: 'Ask about flavours and serving options for your gathering.', image: 'dessert-tray' },
 ]
 
 export function whatsappUrl(message: string) {

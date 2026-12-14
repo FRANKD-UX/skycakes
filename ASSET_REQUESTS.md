@@ -2,7 +2,7 @@
 
 | Priority | Needed | Current treatment |
 | --- | --- | --- |
-| 1 | Dessert tray thumbnail. Supply an approved photo of the complete tray, preferably a front three-quarter view with a clean background or transparent cutout. | The V1 Sweet Drop tray listing is text-only. The supplied cupcake cutout shows individual cupcakes. |
+| 1 | Confirm the dessert tray offering and supply an approved photo of the complete tray for the final menu. | Sweet Drop now shows the supplied Dessert Tray concept as a transparent WebP. The sample menu retains its concept imagery disclosure while the offering is pending confirmation. |
 | 2 | High-resolution transparent variety box, ideally 1400 px wide or more, angled like the reference | The supplied 335 × 340 art has a 325 × 330 runtime cutout. It is capped at 325 CSS px, so fine crumb and packaging details are limited at large sizes and on high-density displays. |
 | 2 | Empty box interior and base, lid, front lip and side walls as separate transparent layers, plus six matching slices | The supplied cutout has its lid, packaging and filled slots baked into one image. The six standalone slices have a different viewpoint and do not map directly to the pictured slots. A true assembly needs matching viewpoint, scale and lighting for the packaging, each slice and each slot, plus transparent foreground layers to cover the slices as they enter. |
 | 3 | Matched pink ribbon cutouts for the near and far sides of the box | The supplied 284 × 86 runtime cutout has fixed folds and highlights. Two placements suggest a wrap around the box. Continuous ribbon movement around the packaging would need separate near and far lengths photographed or rendered from the box's viewpoint. |

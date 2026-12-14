@@ -36,6 +36,10 @@ Runtime artwork is cropped to the alpha bounds and encoded as WebP with transpar
 
 The WhatsApp number appears in the supplied homepage mockup and the local Skycakes TikTok profile screenshot from 14 December 2026. The screenshot also shows the TikTok handle `@skycakes0`.
 
+## Dessert tray
+
+The supplied source is `public/Sky cakes/skycakes-starter-assets/Decadent Assorted Dessert Tray.png`, a 1774 × 887 RGBA PNG. The original stays at that path. The Sweet Drop uses `public/art/dessert-tray.webp`, a 384 × 192 WebP at 33,426 bytes with alpha values from 0 to 255. It retains the source’s 2:1 aspect ratio and serves as concept imagery for the sample menu.
+
 ## Social marks
 
 The SVG paths are served locally as 16 px masks that inherit each link’s text colour.
