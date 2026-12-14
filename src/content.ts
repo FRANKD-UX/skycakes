@@ -4,6 +4,7 @@ export const business = {
   location: 'Cosmo City, Johannesburg',
   phone: '+27 62 036 1496',
   whatsapp: '27620361496',
+  facebook: 'https://web.facebook.com/profile.php?id=61558966795815',
   tiktok: 'https://www.tiktok.com/@skycakes0',
 }
 
@@ -25,11 +26,11 @@ export const flavours = [
 ]
 
 export const occasions = [
-  { title: 'Birthday', image: 'pink-bow-cake' },
-  { title: 'Floral', image: 'floral-cake' },
-  { title: 'Children’s', image: 'rainbow-cake' },
-  { title: 'Graduation', image: 'graduation-cake' },
-  { title: 'Milestone', image: 'gold-milestone-cake' },
+  { title: 'Birthday', image: 'portfolio/gold-crown-birthday-cake', width: 440, height: 587, photo: true },
+  { title: 'Floral', image: 'floral-cake', width: 228, height: 255, photo: false },
+  { title: 'Children’s', image: 'portfolio/pink-ballet-birthday-cake', width: 440, height: 655, photo: true },
+  { title: 'Graduation', image: 'portfolio/graduation-cap-cake', width: 440, height: 620, photo: true },
+  { title: 'Milestone', image: 'portfolio/black-and-silver-21st-cake', width: 440, height: 587, photo: true },
 ]
 
 export const sweetDrop = [

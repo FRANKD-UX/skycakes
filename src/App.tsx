@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent } from 'react'
 import { ArrowDown, ArrowRight, Menu, X } from 'lucide-react'
 import { art, boxPrice, business, flavours, navigation, occasions, sweetDrop, whatsappUrl } from './content'
 import { usePageMotion } from './motion'
+import { Portfolio } from './Portfolio'
 
 const enquiryLinkLabel = 'Open your enquiry in WhatsApp'
 
@@ -116,18 +117,22 @@ export function App() {
               <p>From the first birthday to the big milestone, dream up a cake made for the occasion.</p>
             </div>
             <ul className="occasion-list">
-              {occasions.map(({ title, image }) => (
+              {occasions.map(({ title, image, width, height, photo }) => (
                 <li key={image}>
                   <a href="#design" onClick={() => { setOccasion(title); setEnquiryLink('') }}>
-                    <div className="occasion-image"><img src={art(image)} alt="" loading="lazy" /></div>
+                    <div className={photo ? 'occasion-image occasion-photo' : 'occasion-image'}>
+                      <img src={art(image)} width={width} height={height} alt="" loading="lazy" decoding="async" />
+                    </div>
                     <span>{title}</span>
                   </a>
                 </li>
               ))}
             </ul>
-            <p className="caption">Concept artwork for inspiration.</p>
+            <p className="caption">Floral image is concept artwork for inspiration.</p>
           </div>
         </section>
+
+        <Portfolio />
 
         <section className="sweet-drop" id="sweet-drop" aria-labelledby="sweet-title">
           <div className="shell">
@@ -204,10 +209,12 @@ export function App() {
             <a href="#variety">Variety box</a><a href="#celebration">Celebration cakes</a><a href="#sweet-drop">Sweet Drop</a><a href="#design">Design your cake</a>
           </nav>
           <div className="footer-contact">
+            <h2>Connect with us</h2>
             <a className="brand-link" data-brand="whatsapp" href={whatsappUrl('Hi Skycakes! I’d like to make an enquiry.')}>
               <span>WhatsApp <span className="contact-number">{business.phone}</span></span>
             </a>
-            <a className="brand-link" data-brand="tiktok" href={business.tiktok}><span>TikTok</span></a>
+            <a className="brand-link" data-brand="facebook" href={business.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a className="brand-link" data-brand="tiktok" href={business.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>
           </div>
         </div>
       </footer>

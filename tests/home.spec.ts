@@ -14,7 +14,7 @@ for (const { name, width, height } of [
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/')
     await expect(page.getByRole('heading', { name: 'Meet Matilda.' })).toBeVisible()
-    await expect(page.locator('main > section')).toHaveCount(5)
+    await expect(page.locator('main > section')).toHaveCount(6)
     await expect(page.locator('footer')).toBeVisible()
     const assets = await page.evaluate(async () => {
       await document.fonts.ready

@@ -4,6 +4,33 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
+export function usePortfolioMotion(grid: RefObject<HTMLUListElement | null>) {
+  useLayoutEffect(() => {
+    const list = grid.current
+    if (!list) return
+    const media = gsap.matchMedia()
+
+    media.add('(prefers-reduced-motion: no-preference)', (context) => {
+      const photos = [...list.children].filter((photo) => photo.getBoundingClientRect().top >= window.innerHeight)
+      if (!photos.length) return
+      gsap.set(photos, { opacity: .84, y: 8 })
+      ScrollTrigger.batch(photos, {
+        start: 'top 96%',
+        once: true,
+        onEnter: (visiblePhotos) => context.add(() => {
+          gsap.to(visiblePhotos, { opacity: 1, y: 0, duration: .48, stagger: .065, clearProps: 'opacity,transform' })
+        }),
+      })
+    }, list)
+    ScrollTrigger.refresh(true)
+
+    return () => {
+      media.revert()
+      ScrollTrigger.refresh(true)
+    }
+  }, [grid])
+}
+
 export function usePageMotion(page: RefObject<HTMLDivElement | null>) {
   useLayoutEffect(() => {
     const root = page.current
