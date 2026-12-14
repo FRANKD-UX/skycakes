@@ -3,6 +3,8 @@ import { ArrowDown, ArrowRight, MapPin, Menu, X } from 'lucide-react'
 import { art, boxPrice, business, flavours, navigation, occasions, sweetDrop, whatsappUrl } from './content'
 import { usePageMotion } from './motion'
 
+const enquiryLinkLabel = 'Open your enquiry in WhatsApp'
+
 export function App() {
   const page = useRef<HTMLDivElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -160,21 +162,38 @@ export function App() {
               <p className="eyebrow">Made for your occasion</p>
               <h2 id="design-title">Design your <em>cake.</em></h2>
               <p>Tell us what you’re celebrating, how many people you’re serving and what you’d love the cake to look like.</p>
-              <p>Prepare your brief here and send it to Skycakes on WhatsApp. You can attach inspiration photos there.</p>
+              <p>Prepare your message here, then open WhatsApp to review and send it to Skycakes. You can attach inspiration photos there.</p>
             </div>
             <form onSubmit={prepareEnquiry} onChange={() => setEnquiryLink('')}>
-              <label>Your name<input name="name" autoComplete="name" required maxLength={100} /></label>
-              <label>Occasion<select name="occasion" value={occasion} onChange={(event) => setOccasion(event.target.value)} required>
-                <option value="">Choose an occasion</option>
-                {occasions.map(({ title }) => <option key={title}>{title}</option>)}
-                <option>Other</option>
-              </select></label>
-              <label>Event date <span>(optional)</span><input name="date" type="date" /></label>
-              <label>Servings<input name="servings" type="number" min="1" inputMode="numeric" required /></label>
-              <label className="wide">Tell us about your cake<textarea name="details" rows={3} maxLength={750} placeholder="Flavours, colours, theme or finishing touches" required /></label>
+              <label>
+                <span>Your name</span>
+                <input name="name" autoComplete="name" required maxLength={100} />
+              </label>
+              <label>
+                <span>Occasion</span>
+                <select name="occasion" value={occasion} onChange={(event) => setOccasion(event.target.value)} required>
+                  <option value="">Select one</option>
+                  {occasions.map(({ title }) => <option key={title}>{title}</option>)}
+                  <option>Other</option>
+                </select>
+              </label>
+              <label>
+                <span>Event date <small>(optional)</small></span>
+                <input name="date" type="date" />
+              </label>
+              <label>
+                <span>Servings</span>
+                <input name="servings" type="number" min="1" inputMode="numeric" required />
+              </label>
+              <label className="wide">
+                <span>Tell us about your cake</span>
+                <textarea name="details" rows={3} maxLength={750} placeholder="Flavours, colours, theme or finishing touches" required />
+              </label>
               <button className="button wide" type="submit">Prepare your enquiry <ArrowRight size={17} aria-hidden="true" /></button>
               <div className="form-result wide" aria-live="polite">
-                {enquiryLink && <a className="text-link brand-link" data-brand="whatsapp" href={enquiryLink}>Open your enquiry in WhatsApp</a>}
+                {enquiryLink
+                  ? <a className="text-link brand-link" data-brand="whatsapp" href={enquiryLink}>{enquiryLinkLabel}</a>
+                  : <span className="text-link brand-link form-result-placeholder" data-brand="whatsapp" aria-hidden="true">{enquiryLinkLabel}</span>}
               </div>
             </form>
           </div>
@@ -191,7 +210,7 @@ export function App() {
             <a className="brand-link" data-brand="whatsapp" href={whatsappUrl('Hi Skycakes! I’d like to make an enquiry.')}>
               <span>WhatsApp <span className="contact-number">{business.phone}</span></span>
             </a>
-            <a className="brand-link" data-brand="tiktok" href={business.tiktok}>TikTok</a>
+            <a className="brand-link" data-brand="tiktok" href={business.tiktok}><span>TikTok</span></a>
           </div>
         </div>
       </footer>
