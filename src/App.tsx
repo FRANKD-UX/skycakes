@@ -1,0 +1,190 @@
+import { useRef, useState, type FormEvent } from 'react'
+import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, MapPin, Menu, MessageCircle, X } from 'lucide-react'
+import { art, boxPrice, business, flavours, navigation, occasions, sweetDrop, whatsappUrl } from './content'
+import { usePageMotion } from './motion'
+
+export function App() {
+  const page = useRef<HTMLDivElement>(null)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [occasion, setOccasion] = useState('')
+  const [enquiryLink, setEnquiryLink] = useState('')
+  usePageMotion(page)
+
+  function prepareEnquiry(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    const date = String(form.get('date') || '')
+    const formattedDate = date && new Intl.DateTimeFormat('en-ZA', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date))
+    const message = [
+      'Hi Skycakes! I’d like to enquire about a custom cake.',
+      `Name: ${form.get('name')}`,
+      `Occasion: ${form.get('occasion')}`,
+      formattedDate && `Date: ${formattedDate}`,
+      `Servings: ${form.get('servings')}`,
+      `Cake ideas: ${form.get('details')}`,
+    ].filter(Boolean).join('\n')
+    setEnquiryLink(whatsappUrl(message))
+  }
+
+  return (
+    <div ref={page}>
+      <a href="#main" className="skip-link">Skip to content</a>
+      <header id="home">
+        <div className="utility">
+          <div className="shell utility-inner">
+            <span><MapPin size={14} aria-hidden="true" /> Handcrafted in Cosmo City, Johannesburg</span>
+            <a href={whatsappUrl('Hi Skycakes! I’d like to make an enquiry.')}><MessageCircle size={14} aria-hidden="true" /> {business.phone}</a>
+          </div>
+        </div>
+        <div className="site-nav">
+          <div className="shell nav-inner">
+            <a href="#home" className="wordmark" aria-label="Skycakes home">Skycakes.</a>
+            <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="site-links" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+            <nav id="site-links" aria-label="Main" className={menuOpen ? 'is-open' : ''} onKeyDown={(event) => {
+              if (event.key === 'Escape') {
+                setMenuOpen(false)
+                event.currentTarget.parentElement?.querySelector<HTMLButtonElement>('.menu-toggle')?.focus()
+              }
+            }}>
+              {navigation.map(({ title, href }) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{title}</a>)}
+              <a className="button nav-cta" href="#design" onClick={() => setMenuOpen(false)}>Design your cake <ArrowUpRight size={15} aria-hidden="true" /></a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <main id="main">
+        <section className="hero" aria-labelledby="hero-title" data-hero>
+          <div className="hero-floor" aria-hidden="true" />
+          <div className="hero-art" aria-hidden="true">
+            <div className="exploded" data-drift="10">
+              <img className="stack-pour" src={art('chocolate-pour')} alt="" data-float />
+              <img className="stack-sponge stack-top" src={art('chocolate-sponge')} alt="" data-float />
+              <img className="stack-ganache ganache-top" src={art('ganache-layer-preview')} alt="" data-float />
+              <img className="stack-sponge stack-middle" src={art('chocolate-sponge')} alt="" data-float />
+              <img className="stack-ganache ganache-bottom" src={art('ganache-layer-preview')} alt="" data-float />
+              <img className="stack-sponge stack-bottom" src={art('chocolate-sponge')} alt="" data-float />
+            </div>
+            <div className="hero-slice" data-drift="-8"><img src={art('matilda-hero')} alt="" fetchPriority="high" /></div>
+            <img className="hero-ribbon" src={art('chocolate-ribbon')} alt="" data-chocolate-flow />
+            <img className="hero-curls" src={art('chocolate-curls')} alt="" />
+            <img className="hero-pieces" src={art('chocolate-pieces')} alt="" />
+          </div>
+          <div className="hero-copy">
+            <p className="eyebrow">The art of sweetness</p>
+            <h1 id="hero-title">Meet <em>Matilda.</em></h1>
+            <span className="hero-rule" aria-hidden="true" />
+            <p className="hero-intro">Rich chocolate. Generous layers.<br />Pure indulgence.</p>
+            <div className="hero-actions">
+              <a className="button button-peach" href={whatsappUrl('Hi Skycakes! I’d like to enquire about a Matilda chocolate slice.')}>Enquire about a slice <ArrowRight size={17} aria-hidden="true" /></a>
+              <a className="hero-next" href="#variety">Explore the variety box <ArrowDown size={15} aria-hidden="true" /></a>
+            </div>
+          </div>
+          <div className="shell hero-caption"><p>Concept imagery</p></div>
+        </section>
+
+        <section className="variety" id="variety" aria-labelledby="variety-title">
+          <div className="shell variety-inner">
+            <div className="section-copy" data-reveal>
+              <p className="eyebrow">The variety box</p>
+              <h2 id="variety-title">Six slices of <em>happiness.</em></h2>
+              <p>Six generous slices, each with a flavour of its own. Bring a box to the table and let everyone pick a favourite.</p>
+              <p className="price"><strong>{boxPrice}</strong> <span>for six slices · subject to confirmation</span></p>
+              <a className="button button-outline" href={whatsappUrl('Hi Skycakes! I’d like to enquire about the six-slice variety box. Could you confirm pricing and flavours?')}>Enquire about a box <ArrowRight size={17} aria-hidden="true" /></a>
+            </div>
+            <figure className="box-figure">
+              <div className="box-stage">
+                <img className="box-ribbon ribbon-back" src={art('pink-ribbon')} alt="" loading="lazy" />
+                <img className="box-image" src={art('variety-box')} alt="Concept illustration of an open box of six cake slices" loading="lazy" data-box />
+                <img className="box-ribbon ribbon-front" src={art('pink-ribbon')} alt="" loading="lazy" />
+              </div>
+              <figcaption>Concept imagery · flavours are illustrative</figcaption>
+            </figure>
+          </div>
+          <ul className="shell flavour-list" aria-label="Illustrative flavours">
+            {flavours.map(({ title, image }) => (
+              <li key={image} data-assemble><img src={art(image)} alt="" loading="lazy" /><span>{title}</span></li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="celebration" id="celebration" aria-labelledby="celebration-title">
+          <div className="shell">
+            <div className="section-heading" data-reveal>
+              <div><p className="eyebrow">Custom cakes</p><h2 id="celebration-title">The art of <em>celebration.</em></h2></div>
+              <p>From the first birthday to the big milestone, dream up a cake made for the occasion.</p>
+            </div>
+            <ul className="occasion-list">
+              {occasions.map(({ title, image }) => (
+                <li key={image} data-reveal>
+                  <a href="#design" onClick={() => { setOccasion(title); setEnquiryLink('') }}>
+                    <div className="occasion-image"><img src={art(image)} alt="" loading="lazy" /></div>
+                    <span>{title} <ArrowDownRight size={18} aria-hidden="true" /></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="caption">Concept artwork for inspiration.</p>
+          </div>
+        </section>
+
+        <section className="sweet-drop" id="sweet-drop" aria-labelledby="sweet-title">
+          <div className="shell">
+            <div className="section-heading" data-reveal>
+              <div><p className="eyebrow">Slices, boxes & trays</p><h2 id="sweet-title">The Sweet <em>Drop.</em></h2></div>
+              <p>Sample menu with concept imagery. Ask us about current flavours and availability.</p>
+            </div>
+            <ul className="drop-list">
+              {sweetDrop.map(({ title, description, image }) => (
+                <li key={title} data-reveal>
+                  {image && <img src={art(image)} alt="" loading="lazy" />}
+                  <div className="drop-description"><h3>{title}</h3><p>{description}</p></div>
+                  <a className="text-link" href={whatsappUrl(`Hi Skycakes! I’d like to enquire about ${title.toLowerCase()}. What’s available?`)} aria-label={`Enquire about ${title.toLowerCase()}`}>Enquire <ArrowUpRight size={16} aria-hidden="true" /></a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="design" id="design" aria-labelledby="design-title">
+          <div className="shell design-inner">
+            <div className="section-copy" data-reveal>
+              <p className="eyebrow">Made for your occasion</p>
+              <h2 id="design-title">Design your <em>cake.</em></h2>
+              <p>Tell us what you’re celebrating, how many people you’re serving and what you’d love the cake to look like.</p>
+              <p>Prepare your brief here and send it to Skycakes on WhatsApp. You can attach inspiration photos there.</p>
+            </div>
+            <form onSubmit={prepareEnquiry} onChange={() => setEnquiryLink('')}>
+              <label>Your name<input name="name" autoComplete="name" required maxLength={100} /></label>
+              <label>Occasion<select name="occasion" value={occasion} onChange={(event) => setOccasion(event.target.value)} required>
+                <option value="">Choose an occasion</option>
+                {occasions.map(({ title }) => <option key={title}>{title}</option>)}
+                <option>Other</option>
+              </select></label>
+              <label>Event date <span>(optional)</span><input name="date" type="date" /></label>
+              <label>Servings<input name="servings" type="number" min="1" inputMode="numeric" required /></label>
+              <label className="wide">Tell us about your cake<textarea name="details" rows={3} maxLength={750} placeholder="Flavours, colours, theme or finishing touches" required /></label>
+              <button className="button wide" type="submit">Prepare your enquiry <ArrowRight size={17} aria-hidden="true" /></button>
+              <div className="form-result wide" aria-live="polite">
+                {enquiryLink && <a className="text-link" href={enquiryLink}>Open your enquiry in WhatsApp <ArrowUpRight size={17} aria-hidden="true" /></a>}
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer id="contact">
+        <div className="shell footer-inner">
+          <div><a href="#home" className="wordmark">Skycakes.</a><p>Custom cakes and desserts<br />{business.location}, South Africa</p></div>
+          <nav aria-label="Footer">
+            <a href="#variety">Variety box</a><a href="#celebration">Celebration cakes</a><a href="#sweet-drop">Sweet Drop</a><a href="#design">Design your cake</a>
+          </nav>
+          <div className="footer-contact">
+            <a href={whatsappUrl('Hi Skycakes! I’d like to make an enquiry.')}>WhatsApp {business.phone} <ArrowUpRight size={15} aria-hidden="true" /></a>
+            <a href={business.tiktok}>TikTok <ArrowUpRight size={15} aria-hidden="true" /></a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  )
+}
